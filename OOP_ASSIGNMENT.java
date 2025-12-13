@@ -5,6 +5,7 @@ import java.util.*;
 
 
 class Packet {
+    // initialisation of the class attributes assigning them to certain data types.
     private int pktId;
     private String src;
     private String dst;
@@ -12,6 +13,7 @@ class Packet {
     private long timestamp;
     private String currentRouter;
 
+    // Public methods (Behaviours) used to access the private attributes and assign values to the through testing. Every other class to follow this design.
     public Packet(int pktId, String src, String dst, int sizeBytes, long timestamp){
         this.pktId = pktId;
         this.src = src;
@@ -100,7 +102,8 @@ class BillingEngine {
 
 }
 
-public class Testing {
+// Testing class to get an output as well as show the workability of the written code above.
+public class Testing /*Change to "Main" if using a compiler*/ {
     public static void main (String[] args){
         // Create some Router objects
         RouterNode R1 = new RouterNode("R1");
@@ -137,4 +140,7 @@ public class Testing {
         System.out.println(billingEngine.getRecords());
     }
 }
+// Output expected. Note that the class Testing should be replaced with the word Main in order to run the code using a compiler.
+// ==== BILLING RECORDS ===
+//[{router=R2, charge=4.57763671875E-5, dst=H2, src=H1, packet=1, timestamp=1765618917400}, {router=R2, charge=5.7220458984375E-5, dst=H1, src=H2, packet=2, timestamp=1765618917400}]
 
